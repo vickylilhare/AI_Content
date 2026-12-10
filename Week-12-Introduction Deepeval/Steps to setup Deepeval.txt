@@ -1,0 +1,44 @@
+Steps to setup 
+
+Unzip the folder and import in vs code
+
+
+
+open the terminal 1 from backend folder and run the below commands one by one
+npm install
+npm run dev
+ 
+open terminal 2 from frontend folder and run the below commands one by one
+
+npm install
+npm run dev
+
+open the front end in local host:5174
+
+open terminal from the root and run 
+
+pip install -r requirements.txt
+
+open terminal 3 from llm-eval-providers folder and run the below commands one by one
+
+python -m venv .venv
+.venv\Scripts\activate
+python deepeval_server.py
+
+
+
+update the groq model and apikey in .env file
+
+Enter the scenarios and do the evaluation
+
+
+
+
+
+
+
+
+
+
+
+
