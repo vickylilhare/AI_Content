@@ -1,0 +1,6 @@
+jina key- jina_20f3bf61eafc4ea1ba9d72f598114971OpdNRHQbTw0GvTsBkP9ulVaEGvo7
+          jina_798fee15355544d9a96ab0023d334148qd_Tfx8e-Srj_Xr6itoTfgXA9Jrq
+		  
+		  
+   "Authorization: Bearer jina_20f3bf61eafc4ea1ba9d72f598114971OpdNRHQbTw0GvTsBkP9ulVaEGvo7" \
+   "model": "jina-vlm",

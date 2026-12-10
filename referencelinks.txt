@@ -1,0 +1,17 @@
+Links for Reference
+Chrome webstore-https://chromewebstore.google.com/category/extensions
+Edge Webstore -https://microsoftedge.microsoft.com/addons/microsoft-edge-extensions
+
+Accessibility Insights
+http://leaftaps.com/opentaps/control/main
+https://uibank.uipath.com/
+https://dequeuniversity.com/demo
+
+
+https://developer.chrome.com/docs/extensions/reference/manifest
+https://developer.chrome.com/docs/extensions/reference/manifest/manifest-version
+https://developer.chrome.com/docs/extensions/reference/manifest/icons
+https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/manifest-format
+
+
+https://resizebox.com/resize-image-to-128x128

@@ -1,0 +1,11 @@
+Mango DB
+user-viki@thinknsolutions.com
+pass-Vickyjuly@2026
+
+user-vclilhare@gmail.com
+pass-Vickyaug@2026
+
+vclilhare_db_user
+VCgY7VEyng4Drvp0
+
+mongodb+srv://vclilhare_db_user:VCgY7VEyng4Drvp0@vicky.zp5voel.mongodb.net/?appName=Vicky

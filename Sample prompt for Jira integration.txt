@@ -1,0 +1,28 @@
+Integrate the Jira with  this existing codebase
+
+Front end:
+
+Need to add "Connect Jira" button to establish the connection
+
+Base url
+Email id:
+Jira API key
+
+
+
+Sample prompt for UI:
+
+Read my entire workspace and understand how UI implemented in the frontend folder
+
+I want to add "Connect Jira" button to establish the connection(Base url
+Email id,Jira API key_)
+
+once the jira is connected userstories should be populated in the UI screen.
+
+[STRICTLY] DO THE IMPLEMENTATION ONLY ON UI
+
+
+
+
+
+
