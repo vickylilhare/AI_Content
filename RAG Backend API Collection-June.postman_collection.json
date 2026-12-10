@@ -1,0 +1,475 @@
+{
+  "info": {
+    "_postman_id": "65ad31b3-b9e8-46f5-8404-364ba13e5ea2",
+    "name": "RAG Backend API Collection-June",
+    "description": "Complete API collection for RAG Pipeline - Retrieval-Augmented Generation for Test Engineers",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49189705",
+    "_collection_link": "https://go.postman.co/collection/49189705-65ad31b3-b9e8-46f5-8404-364ba13e5ea2?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Health & Status",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            },
+            "description": "Check if the server is running and healthy"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Active Jobs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/active",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "active"
+              ]
+            },
+            "description": "Get all active background jobs"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Job Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/jobs/{{jobId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "{{jobId}}"
+              ]
+            },
+            "description": "Get status of a specific job by jobId"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Data Management",
+      "item": [
+        {
+          "name": "Get Available Files",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "files"
+              ]
+            },
+            "description": "Get list of all JSON files available for processing"
+          },
+          "response": []
+        },
+        {
+          "name": "Upload Excel File",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "/C:/Users/Sudarshan R/Downloads/rag-mongo-demo-v8/rag-mongo-demo-v8/src/data/testcases.xlsx"
+                },
+                {
+                  "key": "dataType",
+                  "value": "testcases",
+                  "type": "text",
+                  "description": "Either 'testcases' or 'userstories'"
+                },
+                {
+                  "key": "sheetName",
+                  "value": "testcases",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/upload-excel",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "upload-excel"
+              ]
+            },
+            "description": "Upload Excel file and convert to JSON format"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Embeddings",
+      "item": [
+        {
+          "name": "Create Embeddings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"files\": [\n    \"converted-1770978136766.json\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/create-embeddings",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "create-embeddings"
+              ]
+            },
+            "description": "Create embeddings for JSON files using MistralAI (runs in background)"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Embeddings Batch",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"files\": [\n    \"converted-1770978136766.json\",\n    \"converted-1770979680331.json\"\n  ],\n  \"scriptName\": \"create-embeddings-batch-mistral.js\",\n  \"jobType\": \"testcases\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/create-embeddings-batch",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "create-embeddings-batch"
+              ]
+            },
+            "description": "Create embeddings in batch mode for better performance (runs in background)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Query Processing",
+      "item": [
+        {
+          "name": "Preprocess Query",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"password reset OTP verification\",\n  \"options\": {\n    \"enableAbbreviations\": true,\n    \"enableSynonyms\": true,\n    \"maxSynonymVariations\": 5,\n    \"customAbbreviations\": {},\n    \"customSynonyms\": {},\n    \"smartExpansion\": false,\n    \"preserveTestCaseIds\": true\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/search/preprocess",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "search",
+                "preprocess"
+              ]
+            },
+            "description": "Preprocess query with abbreviation expansion, synonym generation, and normalization"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Search",
+      "item": [
+        {
+          "name": "Vector Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"user login functionality test\",\n  \"limit\": 5,\n  \"filters\": {\n    \"module\": \"\",\n    \"priority\": \"\",\n    \"risk\": \"\",\n    \"automationManual\": \"\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/search",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "search"
+              ]
+            },
+            "description": "Perform semantic vector search using embeddings to find semantically similar content"
+          },
+          "response": []
+        },
+        {
+          "name": "BM25 Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"login test\",\n  \"limit\": 10,\n  \"filters\": {\n    \"module\": \"\",\n    \"priority\": \"\",\n    \"risk\": \"\"\n  },\n  \"fields\": [\n    \"id\",\n    \"title\",\n    \"description\",\n    \"steps\",\n    \"expectedResults\",\n    \"module\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/search/bm25",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "search",
+                "bm25"
+              ]
+            },
+            "description": "Perform traditional keyword-based BM25 search with fuzzy matching"
+          },
+          "response": []
+        },
+        {
+          "name": "Hybrid Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"authentication mechanism\",\n  \"limit\": 10,\n  \"filters\": {\n    \"module\": \"\",\n    \"priority\": \"\",\n    \"risk\": \"\"\n  },\n  \"bm25Weight\": 0.5,\n  \"vectorWeight\": 0.5,\n  \"bm25Fields\": [\n    \"id\",\n    \"title\",\n    \"description\",\n    \"steps\",\n    \"expectedResults\",\n    \"module\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/search/hybrid",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "search",
+                "hybrid"
+              ]
+            },
+            "description": "Combine BM25 and vector search with configurable weights (default 50-50)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Results Processing",
+      "item": [
+        {
+          "name": "Deduplicate Results",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"results\": [\n    {\n      \"id\": \"TC_001\",\n      \"title\": \"Login functionality test\",\n      \"description\": \"Test user login\"\n    },\n    {\n      \"id\": \"TC_002\",\n      \"title\": \"Login functionality test\",\n      \"description\": \"Test user login\"\n    }\n  ],\n  \"threshold\": 0.85\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/search/deduplicate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "search",
+                "deduplicate"
+              ]
+            },
+            "description": "Detect and remove duplicate results based on similarity threshold"
+          },
+          "response": []
+        },
+        {
+          "name": "Summarize Results",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"results\": [\n    {\n      \"id\": \"TC_001\",\n      \"title\": \"Login functionality test\",\n      \"description\": \"Test user login with valid credentials\",\n      \"steps\": \"1. Open login page\\n2. Enter username\\n3. Enter password\\n4. Click login\",\n      \"expectedResults\": \"User should be logged in successfully\"\n    }\n  ],\n  \"summaryType\": \"concise\",\n  \"query\": \"login test\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/search/summarize",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "search",
+                "summarize"
+              ]
+            },
+            "description": "Generate AI-powered summaries of search results. Types: concise, detailed, technical, executive"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Utilities",
+      "item": [
+        {
+          "name": "Get Latest Test Case ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/testcases/latest-id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "testcases",
+                "latest-id"
+              ]
+            },
+            "description": "Get the latest test case ID from database and suggest next ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Environment Variables",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/env",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "env"
+              ]
+            },
+            "description": "Get current environment configuration"
+          },
+          "response": []
+        },
+        {
+          "name": "Set Environment Variables",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MONGODB_URI\": \"mongodb+srv://...\",\n  \"DB_NAME\": \"rag-db\",\n  \"COLLECTION_NAME\": \"testcases\",\n  \"VECTOR_INDEX_NAME\": \"vector_index\",\n  \"BM25_INDEX_NAME\": \"bm25_index\",\n  \"MISTRAL_API_KEY\": \"your_key\",\n  \"GROQ_API_KEY\": \"your_key\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/env",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "env"
+              ]
+            },
+            "description": "Set environment variables (API keys, database config, etc.)"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3001",
+      "type": "string",
+      "description": "Base URL for the RAG API server"
+    },
+    {
+      "key": "jobId",
+      "value": "job-1234567890-abc123",
+      "type": "string",
+      "description": "Job ID returned from background operations"
+    }
+  ]
+}

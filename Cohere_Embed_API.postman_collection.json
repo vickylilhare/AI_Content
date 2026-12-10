@@ -1,0 +1,333 @@
+{
+  "info": {
+    "name": "Cohere Embed API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.cohere.com/v2"
+    },
+    {
+      "key": "apiKey",
+      "value": "YOUR_COHERE_API_KEY"
+    }
+  ],
+  "item": [
+    {
+      "name": "Text Search Document",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/embed",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"embed-v4.0\",\n  \"input_type\": \"search_document\",\n  \"texts\": [\n    \"Artificial Intelligence\",\n    \"Machine Learning\"\n  ],\n  \"embedding_types\": [\n    \"float\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Search Query",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/embed",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"embed-v4.0\",\n  \"input_type\": \"search_query\",\n  \"texts\": [\n    \"AI in healthcare\"\n  ],\n  \"embedding_types\": [\n    \"float\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Classification",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/embed",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"embed-v4.0\",\n  \"input_type\": \"classification\",\n  \"texts\": [\n    \"Customer unhappy\"\n  ],\n  \"embedding_types\": [\n    \"float\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Clustering",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/embed",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"embed-v4.0\",\n  \"input_type\": \"clustering\",\n  \"texts\": [\n    \"Apple\",\n    \"Banana\",\n    \"BMW\",\n    \"Audi\"\n  ],\n  \"embedding_types\": [\n    \"float\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Single Image",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/embed",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"embed-v4.0\",\n  \"input_type\": \"image\",\n  \"images\": [\n    \"data:image/png;base64,REPLACE_BASE64\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Multiple Images",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/embed",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"embed-v4.0\",\n  \"input_type\": \"image\",\n  \"images\": [\n    \"data:image/png;base64,IMG1\",\n    \"data:image/jpeg;base64,IMG2\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Multimodal",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/embed",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"embed-v4.0\",\n  \"input_type\": \"search_document\",\n  \"inputs\": [\n    {\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"Red sports car\"\n        },\n        {\n          \"type\": \"image_url\",\n          \"image_url\": {\n            \"url\": \"data:image/png;base64,REPLACE_BASE64\"\n          }\n        }\n      ]\n    }\n  ],\n  \"embedding_types\": [\n    \"float\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Multiple Embedding Types",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/embed",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"embed-v4.0\",\n  \"input_type\": \"search_document\",\n  \"texts\": [\n    \"OpenAI\"\n  ],\n  \"embedding_types\": [\n    \"float\",\n    \"int8\",\n    \"uint8\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Dimensions",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/embed",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"embed-v4.0\",\n  \"input_type\": \"search_document\",\n  \"texts\": [\n    \"Embedding dimensions\"\n  ],\n  \"output_dimension\": 512\n}"
+        }
+      }
+    },
+    {
+      "name": "Max Tokens",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/embed",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"embed-v4.0\",\n  \"input_type\": \"search_document\",\n  \"texts\": [\n    \"Long text\"\n  ],\n  \"max_tokens\": 256,\n  \"truncate\": \"END\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Priority",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/embed",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"embed-v4.0\",\n  \"input_type\": \"search_document\",\n  \"texts\": [\n    \"Priority\"\n  ],\n  \"priority\": 0\n}"
+        }
+      }
+    },
+    {
+      "name": "Batch",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/embed",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"embed-v4.0\",\n  \"input_type\": \"search_document\",\n  \"texts\": [\n    \"Doc1\",\n    \"Doc2\",\n    \"Doc3\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Invalid Model",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/embed",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"embed-v5\",\n  \"input_type\": \"search_document\",\n  \"texts\": [\n    \"Hello\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Missing Model",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/embed",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"input_type\": \"search_document\",\n  \"texts\": [\n    \"Hello\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Invalid Input Type",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/embed",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"embed-v4.0\",\n  \"input_type\": \"abc\",\n  \"texts\": [\n    \"Hello\"\n  ]\n}"
+        }
+      }
+    }
+  ]
+}
