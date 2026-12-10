@@ -1,0 +1,7 @@
+GROQ_API_KEY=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
+GROQ_MODEL=llama-3.3-70b-versatile
+MONGODB_ATLAS_URI =mongodb+srv://eagleeye:wbmYcZOtlr51AnMC@leafeagle.hcbh7a9.mongodb.net/?appName=LeafEagle
+MONGODB_ATLAS_COLLECTION_NAME =test_cases
+MONGODB_ATLAS_DB_NAME = db_stories_tests
+MONGODB_ATLAS_INDEX_NAME=vector_index_test_cases
+MISTRAL_API_KEY=Kz6KBafsJujfCKUTSZGqo95ZPF01DwK3
