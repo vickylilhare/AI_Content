@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Custom Test Case Generator Chat</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/gh/langflow-ai/langflow-embedded-chat@main/dist/build/static/js/bundle.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Test Case Generator Chat</p>
+          <h1>Generate test cases with Langflow Chat</h1>
+          <p class="description">
+            Use the responsive chat interface below to create test cases from user stories in banking, finance, and insurance. Toggle between light and dark themes and export the generated output as a formatted Excel file.
+          </p>
+        </div>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+          Dark Mode
+        </button>
+      </header>
+
+      <section class="instructions-panel">
+        <h2>How to Use the Test Case Generator</h2>
+        <ol>
+          <li>Choose a sample story and copy it into the Langflow chat prompt.</li>
+          <li>Ask the assistant to generate a detailed test case from the story.</li>
+          <li>Use <strong>Extract from Chat</strong> or paste the generated content below.</li>
+          <li>Click <strong>Export Test Case to Excel</strong> to download a formatted file.</li>
+        </ol>
+      </section>
+
+      <main class="content-grid">
+        <section class="info-panel">
+          <h2>Sample User Stories</h2>
+          <div class="story-card">
+            <div class="story-card-head">
+              <h3>Banking</h3>
+              <button type="button" class="story-action" data-story="banking">Use this story</button>
+            </div>
+            <p>As a customer, I want to transfer funds securely between accounts so that I can manage my savings and checking balances.</p>
+          </div>
+          <div class="story-card">
+            <div class="story-card-head">
+              <h3>Finance</h3>
+              <button type="button" class="story-action" data-story="finance">Use this story</button>
+            </div>
+            <p>As an accountant, I want to generate quarterly financial reports automatically so that I can analyze spend and revenue trends.</p>
+          </div>
+          <div class="story-card">
+            <div class="story-card-head">
+              <h3>Insurance</h3>
+              <button type="button" class="story-action" data-story="insurance">Use this story</button>
+            </div>
+            <p>As a policyholder, I want to submit a claim online with supporting documents so that my request can be reviewed quickly.</p>
+          </div>
+          <div class="actions">
+            <button id="extractChat" class="export-button secondary">Extract from Chat</button>
+            <button id="loadTemplate" class="export-button secondary">Load sample format</button>
+            <button id="downloadTemplate" class="export-button secondary">Download sample Excel template</button>
+            <button id="exportExcel" class="export-button">Export Test Case to Excel</button>
+          </div>
+          <label for="testcaseContent" class="field-label">Chat-generated test case content</label>
+          <textarea id="testcaseContent" class="testcase-textarea" placeholder="Paste the generated test case from the chat here, or click Extract from Chat."></textarea>
+        </section>
+
+        <section class="chat-panel">
+          <div class="chat-header">
+            <h2>Langflow Chat</h2>
+            <p>Ask the assistant to generate test cases based on the selected user story or your own requirements.</p>
+          </div>
+          <div class="chat-wrapper">
+            <langflow-chat
+              host_url="http://localhost:7860"
+              flow_id="9a9545d3-d107-4797-b742-455662d9d2ea"
+              api_key="sk-of3l0Ih8R1o_LYQdBgTpLBSEDOmUS6oYYrrWdiu-m8M"
+            ></langflow-chat>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

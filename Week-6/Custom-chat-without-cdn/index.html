@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Custom Testcase Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="light">
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Custom Testcase Generator</p>
+          <h1>Create polished test cases from plain user stories.</h1>
+          <p>
+            Describe a requirement, send it to Siri, and turn it into actionable
+            test scenarios for your QA workflow.
+          </p>
+        </div>
+        <button id="themeToggle" class="theme-btn" type="button">🌙 Dark Mode</button>
+      </header>
+
+      <main class="content-grid">
+        <aside class="info-panel">
+          <h2>About the generator</h2>
+          <p>
+            This experience helps product, QA, and engineering teams transform a
+            brief user story into structured test cases with clear steps,
+            priorities, and expected outcomes.
+          </p>
+
+          <h3>Sample user stories</h3>
+          <div class="story-list">
+            <button class="story-card" type="button" data-story="Generate banking fund transfer test cases for mobile app users.">
+              <strong>Banking</strong>
+              <span>Fund transfer scenarios for mobile users</span>
+            </button>
+            <button class="story-card" type="button" data-story="Generate insurance claim submission test cases for a web portal.">
+              <strong>Insurance</strong>
+              <span>Claim submission and document upload flows</span>
+            </button>
+            <button class="story-card" type="button" data-story="Generate finance invoice approval test cases for internal teams.">
+              <strong>Finance</strong>
+              <span>Invoice approval and payment reconciliation</span>
+            </button>
+          </div>
+        </aside>
+
+        <section class="chat-panel" aria-label="Siri chat panel">
+          <div class="chat-header">
+            <div class="bot-name">Siri</div>
+            <div class="chat-actions">
+              <button id="exportExcel" class="ghost-btn" type="button" disabled>Export Excel</button>
+              <button id="clearChat" class="ghost-btn" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div id="statusText" class="status-text">Ready to generate test cases.</div>
+          <div id="previewPanel" class="preview-panel hidden">
+            <div class="preview-header">
+              <h3>Generated test cases</h3>
+            </div>
+            <div id="previewRows" class="preview-rows"></div>
+          </div>
+          <div id="messages" class="messages" aria-live="polite"></div>
+
+          <form id="chatForm" class="chat-form">
+            <input
+              id="messageInput"
+              type="text"
+              placeholder="Am Siri Here Type your user stories"
+              autocomplete="off"
+            />
+            <button type="submit">Send</button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="testcase-parser.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
